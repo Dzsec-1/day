@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anniversaire</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 600px;
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 24px;
+      color: #d63384;
+      margin-bottom: 15px;
+    }
+
+    input {
+      padding: 12px;
+      width: 80%;
+      border: 2px solid #d63384;
+      border-radius: 10px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px 20px;
+      background: #d63384;
+      border: none;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #b11a6e;
+    }
+
+    .hidden { display: none; }
+
+    .scrollable {
+      max-height: 450px;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.6;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 1s forwards;
+    }
+
+    /* Animation fadeInUp */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Machine à écrire */
+    .typewriter {
+      font-size: 18px;
+      font-weight: bold;
+      color: #6a0dad;
+      margin-top: 20px;
+      border-right: 2px solid #6a0dad;
+      white-space: nowrap;
+      overflow: hidden;
+      display: inline-block;
+      animation: typing 5s steps(50, end), blink .7s infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    /* Photo interactive */
+    .photo {
+      width: 100%;
+      max-width: 300px;
+      margin-top: 20px;
+      border-radius: 15px;
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    .photo:hover,
+    .photo:active {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Étape 1 : Saisie prénom -->
+    <div id="formSection">
+      <h1>🎂 Entrez le prénom 🎂</h1>
+      <input type="text" id="prenom" placeholder="Ex: Sylvie">
+      <br>
+      <button onclick="genererMessage()">Valider</button>
+    </div>
+
+    <!-- Étape 2 : Message anniversaire -->
+    <div id="messageSection" class="hidden">
+      <h1>🎉 Joyeux Anniversaire 🎉</h1>
+      <div class="scrollable">
+        <p style="animation-delay: 0.5s;">
+          🌸 Pour tes 45 années de lumière, nous souhaitons que ta journée soit <b>Festive</b>, <b>Lumineuse</b>, <b>Exceptionnelle</b>, <b>Unique</b> et pleine de douceur intérieure. (FLEUR)
+        </p>
+
+        <p style="animation-delay: 1.5s;">
+          ✨ Madame <b id="nom1"></b>, toujours <b>Exigeante</b>, <b>Déterminée</b>, <b>Gagnante</b>, <b>Impétueuse</b> mais si <b>Aimante</b>, <b>Généreuse</b>, <b>Engagée</b>, <b>Sincère</b> et vraie dans ses paroles.
+        </p>
+
+        <p style="animation-delay: 2.5s;">
+          💎 Une femme <b>Sincère</b>, au regard brillant de vérité, d’une <b>Loyauté sans faille</b>, toujours <b>Vivante</b>, <b>Inoubliable</b> et <b>Enthousiaste</b>.
+        </p>
+
+        <p style="animation-delay: 3.5s;">
+          🌹 Nos vœux les plus sincères : <b>Santé</b>, <b>Prospérité</b> et <b>Paix du cœur</b>.
+        </p>
+
+        <p style="animation-delay: 4.5s;">
+          🌈 Que cette journée déborde de <b>grâces</b>, d’<b>avalanche de bénédictions</b> et d’instants inoubliables.
+        </p>
+
+        <p style="animation-delay: 5.5s;">
+          ❤️ Nous t’aimons très fort. Tes frères et sœurs, unis pour toujours, liés dans une même affection.
+        </p>
+
+        <!-- Effet machine à écrire -->
+        <p class="typewriter" id="finalMessage"></p>
+
+        <!-- Photo -->
+        <img src="sylvie.jpg" alt="Photo anniversaire" class="photo">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function genererMessage() {
+      let prenom = document.getElementById("prenom").value;
+      if (prenom.trim() === "") {
+        alert("Veuillez entrer un prénom !");
+        return;
+      }
+
+      document.getElementById("formSection").classList.add("hidden");
+      document.getElementById("messageSection").classList.remove("hidden");
+
+      document.getElementById("nom1").innerText = prenom.toUpperCase();
+      document.getElementById("finalMessage").innerText = "🎂 Joyeux anniversaire à toi, " + prenom + " 🎂";
+    }
+  </script>
+</body>
+</html>
